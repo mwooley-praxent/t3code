@@ -55,8 +55,8 @@ function Stat({
       role="img"
       aria-label={
         resets
-          ? gt("{label}: {left}% left, resets in {resets}", { label, left, resets })
-          : gt("{label}: {left}% left", { label, left })
+          ? gt`${{ label }}: ${{ left }}% left, resets in ${{ resets }}`
+          : gt`${{ label }}: ${{ left }}% left`
       }
       className={cn("flex items-center gap-1", remainingTone(left))}
     >
@@ -114,12 +114,12 @@ function WindowSummary({
   const left = remainingPercent(window);
   const resetsIn = formatResetsIn(window, now, m);
   const at = window.resetsAt ? formatUpcomingTimestamp(window.resetsAt, timestampFormat, now) : "";
-  if (!resetsIn) return <span>{gt("{label}: {left}% left.", { label, left })}</span>;
+  if (!resetsIn) return <span>{gt`${{ label }}: ${{ left }}% left.`}</span>;
   return (
     <span>
       {at
-        ? gt("{label}: {left}% left, {resetsIn} ({at}).", { label, left, resetsIn, at })
-        : gt("{label}: {left}% left, {resetsIn}.", { label, left, resetsIn })}
+        ? gt`${{ label }}: ${{ left }}% left, ${{ resetsIn }} (${{ at }}).`
+        : gt`${{ label }}: ${{ left }}% left, ${{ resetsIn }}.`}
     </span>
   );
 }
@@ -139,7 +139,7 @@ function ValetToggle() {
           type="button"
           role="switch"
           aria-checked={valetMode}
-          aria-label={gt("Valet mode")}
+          aria-label={gt`Valet mode`}
           onClick={() =>
             void updateSettings({ environmentId, input: { patch: { valetMode: !valetMode } } })
           }
@@ -151,12 +151,8 @@ function ValetToggle() {
       }
       label={
         valetMode
-          ? gt(
-              "Valet is on: every Claude turn runs as Sonnet 5.5 at high effort, even in threads set to Opus. Click to turn off.",
-            )
-          : gt(
-              "Valet is off. Turn it on to run every Claude turn as Sonnet 5.5 at high effort and keep Opus from spending your quota.",
-            )
+          ? gt`Valet is on: every Claude turn runs as Sonnet 5.5 at high effort, even in threads set to Opus. Click to turn off.`
+          : gt`Valet is off. Turn it on to run every Claude turn as Sonnet 5.5 at high effort and keep Opus from spending your quota.`
       }
       side="bottom"
     >
@@ -202,7 +198,7 @@ export function TitlebarUsage() {
           <button
             type="button"
             onClick={() => void navigate({ to: "/usage" })}
-            aria-label={gt("Claude usage")}
+            aria-label={gt`Claude usage`}
             className="pointer-events-auto flex items-center gap-2 rounded-md px-1.5 py-0.5 text-xs text-muted-foreground tabular-nums hover:text-foreground"
           />
         }
@@ -210,7 +206,7 @@ export function TitlebarUsage() {
           <div className="flex flex-col gap-0.5">
             {session ? (
               <WindowSummary
-                label={gt("Session", { $context: "five-hour usage limit window" })}
+                label={gt({ context: "five-hour usage limit window" })`Session`}
                 window={session}
                 now={now}
                 timestampFormat={timestampFormat}
@@ -218,7 +214,7 @@ export function TitlebarUsage() {
             ) : null}
             {weekly ? (
               <WindowSummary
-                label={gt("Week", { $context: "weekly usage limit window" })}
+                label={gt({ context: "weekly usage limit window" })`Week`}
                 window={weekly}
                 now={now}
                 timestampFormat={timestampFormat}
@@ -236,14 +232,14 @@ export function TitlebarUsage() {
       >
         {session ? (
           <Stat
-            label={gt("Session", { $context: "five-hour usage limit window" })}
+            label={gt({ context: "five-hour usage limit window" })`Session`}
             window={session}
             now={now}
           />
         ) : null}
         {weekly ? (
           <Stat
-            label={gt("Week", { $context: "weekly usage limit window" })}
+            label={gt({ context: "weekly usage limit window" })`Week`}
             window={weekly}
             now={now}
           />

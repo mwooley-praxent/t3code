@@ -33,6 +33,18 @@ describe("resolveLinkTarget", () => {
     ).toBe("system");
   });
 
+  it("keeps Shift-click and Alt-click with the system browser", () => {
+    const url = "https://example.com";
+    for (const event of [
+      { ...click, shiftKey: true },
+      { ...click, altKey: true },
+    ]) {
+      expect(resolveLinkTarget({ url, event, preference: "app", canOpenInApp: true })).toBe(
+        "system",
+      );
+    }
+  });
+
   it("never opens in the app when it cannot", () => {
     const event = { metaKey: true, ctrlKey: false };
     expect(
