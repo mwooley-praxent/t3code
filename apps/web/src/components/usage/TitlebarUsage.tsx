@@ -1,5 +1,6 @@
 import { useAtomValue } from "@effect/atom-react";
-import type { ServerProviderUsageWindow, TimestampFormat } from "@t3tools/contracts";
+import type { ServerProviderUsageWindow } from "@t3tools/contracts/providerUsageLimits";
+import type { TimestampFormat } from "@t3tools/contracts/settings";
 import { useNavigate } from "@tanstack/react-router";
 import {
   collectLimitAccounts,
